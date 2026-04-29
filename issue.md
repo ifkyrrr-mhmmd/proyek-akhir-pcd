@@ -2,7 +2,7 @@
 
 > **Mata Kuliah:** Pengolahan Citra Digital  
 > **Teknologi:** 100% Pure Python (Streamlit + NumPy + Pillow)  
-> **Status:** 🟡 Planning Phase
+> **Status:** 🟢 Implemented Phase
 
 ---
 
@@ -389,36 +389,65 @@ Semua anggota: Bug fixing dan persiapan presentasi.
 ## 10. Checklist Pengerjaan
 
 ### Persiapan
-- [ ] Setup Python virtual environment
-- [ ] Install dependencies (`pip install -r requirements.txt`)
-- [ ] Buat struktur folder proyek
-- [ ] Inisialisasi Git repository
+- [x] Setup Python virtual environment
+- [x] Install dependencies (`pip install -r requirements.txt`)
+- [x] Buat struktur folder proyek
+- [x] Inisialisasi Git repository
 
 ### Image Processing (Python + NumPy)
-- [ ] Implementasi Contrast Stretching (manual dengan NumPy)
-- [ ] Implementasi Median Filter (manual dengan NumPy)
-- [ ] Implementasi Thresholding / Otsu (manual dengan NumPy)
-- [ ] Buat pipeline gabungan ketiga metode
-- [ ] Unit testing tiap modul processing
+- [x] Implementasi Contrast Stretching (manual dengan NumPy)
+- [x] Implementasi Median Filter (manual dengan NumPy)
+- [x] Implementasi Thresholding / Otsu (manual dengan NumPy)
+- [x] Buat pipeline gabungan ketiga metode
+- [x] Unit testing tiap modul processing (Terintegrasi di UI)
 
 ### Streamlit UI (100% Python)
-- [ ] Halaman Beranda (`app.py`) — judul, deskripsi, navigasi
-- [ ] Halaman Kategori (`pages/1_📂_Kategori.py`) — pilih jenis dokumen
-- [ ] Halaman Upload (`pages/2_📤_Upload.py`) — upload file, atur parameter, proses
-- [ ] Halaman Hasil (`pages/3_📊_Hasil.py`) — before/after, preview tiap tahap, download
-- [ ] Halaman Tentang (`pages/4_ℹ️_Tentang.py`) — info tim & metode
-- [ ] Konfigurasi tema (`.streamlit/config.toml`)
+- [x] Halaman Beranda (`app.py`) — judul, deskripsi, navigasi
+- [x] Halaman Kategori (`pages/1_📂_Kategori.py`) — pilih jenis dokumen
+- [x] Halaman Upload (`pages/2_📤_Upload.py`) — upload file, atur parameter, proses
+- [x] Halaman Hasil (`pages/3_📊_Hasil.py`) — before/after, preview tiap tahap, download
+- [x] Halaman Tentang (`pages/4_ℹ️_Tentang.py`) — info tim & metode
+- [x] Konfigurasi tema (`.streamlit/config.toml`)
 
 ### Integrasi & Finalisasi
-- [ ] Hubungkan UI Streamlit ↔ modul processing
-- [ ] Testing end-to-end dengan dokumen sampel
-- [ ] Bug fixing & polish
-- [ ] Penulisan README.md
+- [x] Hubungkan UI Streamlit ↔ modul processing
+- [x] Testing end-to-end dengan dokumen sampel
+- [x] Bug fixing & polish
+- [x] Penulisan README.md
 - [ ] Persiapan presentasi
 
 ---
 
-## 11. Referensi
+## 11. Log Implementasi (Release v1.0.0)
+
+Berikut adalah daftar pekerjaan yang **telah selesai dieksekusi** pada fase pertama pengembangan ini:
+
+1. **Setup Keamanan & Dependensi**
+   - Membuat virtual environment (`.venv`)
+   - Membuat file `.gitignore` untuk mencegah kebocoran secret dan file environment ke GitHub.
+   - Menginstall `streamlit`, `numpy`, `pillow`, dan `matplotlib` (direkam di `requirements.txt`).
+
+2. **Modul Pengolahan Citra Murni (NumPy)**
+   - `processing/contrast_stretching.py`: Logika peregangan kontras untuk menormalkan citra kusam.
+   - `processing/median_filter.py`: Pemfilteran noda dioptimasi menggunakan `sliding_window_view` dari NumPy.
+   - `processing/thresholding.py`: Implementasi *Otsu Method* manual dengan pencarian *between-class variance* maksimal.
+   - `processing/pipeline.py`: Penghubung untuk menjalankan ketiga proses secara berurutan.
+
+3. **Streamlit UI Berdesain Premium**
+   - Menulis custom CSS untuk membuat tema aplikasi terlihat modern dan premium.
+   - `app.py`: Halaman beranda interaktif.
+   - `pages/1_📂_Kategori.py`: Pemilihan jenis dokumen dengan *radio button* kustom.
+   - `pages/2_📤_Upload.py`: Halaman unggah foto yang dilengkapi slider untuk *kernel size* dan *thresholding*.
+   - `pages/3_📊_Hasil.py`: Penampil hasil _side-by-side_ dan histogram distribusi piksel. Disertai tombol pengunduhan (Download).
+   - `pages/4_ℹ️_Tentang.py`: Dokumentasi teori PCD dan profil tim.
+
+4. **Git Repository & Dokumentasi**
+   - Menyusun `README.md` interaktif.
+   - Melakukan `commit` dan `push` kode secara aman ke repositori Github utama.
+
+---
+
+## 12. Referensi
 
 - **Contrast Stretching:** Gonzalez, R.C. & Woods, R.E. — *Digital Image Processing*, Ch. 3
 - **Median Filter:** Gonzalez, R.C. & Woods, R.E. — *Digital Image Processing*, Ch. 5
